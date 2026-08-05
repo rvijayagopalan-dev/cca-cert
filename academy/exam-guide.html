@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F Exam Guide — Logistics, Weightings & Scenarios</title>
+<style>
+  :root{--bg:#0b0f16;--bg-elev:#141a24;--bg-elev2:#1b2431;--border:#29323f;--text:#e8eef5;--text-dim:#93a1b0;--accent:#5e9bff;--accent2:#d97757;--accent-soft:rgba(94,155,255,.13);--link:#6cb0ff;--code-bg:#0e131c;--ok:#4ac26b;--warn:#e0a838;--bad:#f2545b;--radius:12px;}
+  :root[data-theme="light"]{--bg:#f5f7fa;--bg-elev:#fff;--bg-elev2:#eef2f7;--border:#d5dce4;--text:#16202b;--text-dim:#566472;--accent:#1f6feb;--accent2:#c15f3c;--accent-soft:rgba(31,111,235,.1);--link:#1a66c2;--code-bg:#eef2f7;--ok:#1a8a3e;--warn:#a9720a;--bad:#c62d34;}
+  *{box-sizing:border-box;}html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased;}
+  a{color:var(--link);text-decoration:none;}a:hover{text-decoration:underline;}
+  .shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--bg-elev);border-right:1px solid var(--border);padding:22px 16px 60px;}
+  .content{padding:36px clamp(20px,5vw,76px) 120px;max-width:960px;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:4px;}
+  .brand .logo{width:38px;height:38px;border-radius:10px;flex:none;color:#fff;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;}
+  .brand h1{font-size:15px;margin:0;}.brand .sub{font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.3px;}
+  .theme-toggle{margin-top:20px;width:100%;cursor:pointer;background:var(--bg-elev2);color:var(--text);border:1px solid var(--border);padding:9px;border-radius:8px;font-size:13px;font-weight:600;}
+  .theme-toggle:hover{border-color:var(--accent);}
+  .nav-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);margin:20px 0 8px 6px;font-weight:700;}
+  .nav a{display:block;padding:6px 10px;border-radius:7px;color:var(--text-dim);font-size:13px;border-left:2px solid transparent;}
+  .nav a:hover{background:var(--bg-elev2);color:var(--text);text-decoration:none;}
+  .nav a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);}
+  .backlink{display:block;margin-top:12px;font-size:12.5px;color:var(--text-dim);}
+  .hero{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px;margin-bottom:30px;}
+  .hero .kicker{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);}
+  .hero h1{margin:6px 0 8px;font-size:28px;letter-spacing:-.5px;}
+  .hero p{margin:0;color:var(--text-dim);font-size:14.5px;max-width:72ch;}
+  section{scroll-margin-top:20px;margin-bottom:40px;}
+  h2{font-size:21px;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+  h3{font-size:16px;margin:24px 0 8px;}
+  p{margin:10px 0;}ul{margin:10px 0;padding-left:22px;}li{margin:5px 0;}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--bg-elev2);font-weight:700;}tr:nth-child(even) td{background:var(--bg-elev);}
+  .glance td:first-child{font-weight:600;white-space:nowrap;width:180px;}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;background:var(--bg-elev2);padding:1px 6px;border-radius:5px;font-size:12.5px;border:1px solid var(--border);}
+  .callout{border-radius:10px;padding:12px 16px;margin:14px 0;border-left:4px solid;font-size:13.5px;}
+  .callout .tl{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:4px;}
+  .callout.tip{background:var(--accent-soft);border-color:var(--accent);}.callout.tip .tl{color:var(--accent);}
+  .callout.bad{background:rgba(242,84,91,.08);border-color:var(--bad);}.callout.bad .tl{color:var(--bad);}
+  .callout.ok{background:rgba(74,194,107,.08);border-color:var(--ok);}.callout.ok .tl{color:var(--ok);}
+  /* weighting bars */
+  .wt{display:flex;flex-direction:column;gap:12px;margin:18px 0;}
+  .wt .row{display:grid;grid-template-columns:230px 1fr 46px;align-items:center;gap:12px;}
+  .wt .lbl{font-size:13px;}
+  .wt .bar{height:22px;background:var(--bg-elev2);border-radius:6px;overflow:hidden;border:1px solid var(--border);}
+  .wt .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px 0 0 6px;}
+  .wt .pct{font-weight:800;color:var(--accent);text-align:right;font-size:14px;}
+  .scen{background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:4px 18px;margin:12px 0;}
+  .scen h3{margin:14px 0 4px;}
+  .scen .dm{font-size:12px;color:var(--text-dim);margin:0 0 12px;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  footer{border-top:1px solid var(--border);margin-top:50px;padding-top:20px;color:var(--text-dim);font-size:12.5px;}
+  @media(max-width:860px){.shell{grid-template-columns:1fr;}.sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}.content{padding:26px 18px 80px;}.cols{grid-template-columns:1fr;}.wt .row{grid-template-columns:150px 1fr 42px;}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CCAR-F</div><div><h1>Exam Guide</h1><div class="sub">Logistics &amp; blueprint</div></div></div>
+    <button class="theme-toggle" id="themeBtn">◐ Toggle theme</button>
+    <a class="backlink" href="index.html">← v1 study guide</a>
+    <a class="backlink" href="deep-dive.html">→ Deep Dive (v2)</a>
+    <a class="backlink" href="practice.html">→ Practice questions</a>
+    <nav class="nav">
+      <p class="nav-title">Contents</p>
+      <a href="#glance">Exam at a glance</a>
+      <a href="#weights">Domain weightings</a>
+      <a href="#scenarios">The 6 scenarios</a>
+      <a href="#scope">In / out of scope</a>
+      <a href="#prep">How to prepare</a>
+      <a href="#scoring">Scoring &amp; retakes</a>
+    </nav>
+  </aside>
+
+  <main class="content" id="top">
+    <div class="hero">
+      <div class="kicker">Official Exam Guide v1.0 · July 2026</div>
+      <h1>Claude Certified Architect – Foundations</h1>
+      <p>Everything the study material couldn't state without the source: the format, the domain weightings, the scenario bank, and the exact scope boundary. Facts on this page come straight from the official exam guide (exam code <strong>CCAR-F</strong>).</p>
+    </div>
+
+    <section id="glance">
+      <h2>1 · Exam at a glance</h2>
+      <table class="glance">
+        <tr><td>Credential</td><td>Claude Certified Architect – Foundations</td></tr>
+        <tr><td>Exam code</td><td><strong>CCAR-F</strong></td></tr>
+        <tr><td>Number of items</td><td>60</td></tr>
+        <tr><td>Item format</td><td>Multiple-choice &amp; multiple-response; each item states how many responses to select</td></tr>
+        <tr><td>Structure</td><td>4 scenarios drawn at random from a bank of 6</td></tr>
+        <tr><td>Time limit</td><td>120 minutes</td></tr>
+        <tr><td>Passing score</td><td>Scaled <strong>720</strong> on a 100–1,000 scale</td></tr>
+        <tr><td>Exam fee</td><td>$125 USD</td></tr>
+        <tr><td>Validity</td><td>12 months from the award date</td></tr>
+        <tr><td>Delivery</td><td>Proctored — online or Pearson VUE test center</td></tr>
+        <tr><td>Result reporting</td><td>Pass/fail + scaled score, plus percent-correct by domain</td></tr>
+      </table>
+      <div class="callout tip"><span class="tl">Audience</span>Aimed at solution architects with <strong>6+ months</strong> hands-on experience across the Claude Agent SDK, Claude Code, the Claude API, and MCP. Questions are grounded in real production scenarios and reward <strong>practical judgment about tradeoffs</strong>, not recall.</div>
+    </section>
+
+    <section id="weights">
+      <h2>2 · Domain weightings</h2>
+      <p>The single most useful prioritization fact: <strong>Domain 1 alone is 27%</strong> — more than one question in four. Domains 3 and 4 tie at 20%. Weight your prep accordingly.</p>
+      <div class="wt">
+        <div class="row"><div class="lbl">1 · Agentic Architecture &amp; Orchestration</div><div class="bar"><div class="fill" style="width:100%"></div></div><div class="pct">27%</div></div>
+        <div class="row"><div class="lbl">3 · Claude Code Config &amp; Workflows</div><div class="bar"><div class="fill" style="width:74%"></div></div><div class="pct">20%</div></div>
+        <div class="row"><div class="lbl">4 · Prompt Engineering &amp; Structured Output</div><div class="bar"><div class="fill" style="width:74%"></div></div><div class="pct">20%</div></div>
+        <div class="row"><div class="lbl">2 · Tool Design &amp; MCP Integration</div><div class="bar"><div class="fill" style="width:67%"></div></div><div class="pct">18%</div></div>
+        <div class="row"><div class="lbl">5 · Context Management &amp; Reliability</div><div class="bar"><div class="fill" style="width:56%"></div></div><div class="pct">15%</div></div>
+      </div>
+      <table>
+        <tr><th>Domain</th><th>Task statements</th><th>Study path</th></tr>
+        <tr><td>1 · Orchestration</td><td>1.1 loops · 1.2 coordinator · 1.3 subagent spawning · 1.4 workflows/handoff · 1.5 hooks · 1.6 decomposition · 1.7 sessions</td><td><a href="deep-dive.html#d1">Deep Dive D1</a></td></tr>
+        <tr><td>2 · Tools &amp; MCP</td><td>2.1 interfaces · 2.2 errors · 2.3 distribution/tool_choice · 2.4 MCP config · 2.5 built-in tools</td><td><a href="deep-dive.html#d2">Deep Dive D2</a></td></tr>
+        <tr><td>3 · Claude Code</td><td>3.1 CLAUDE.md · 3.2 commands/skills · 3.3 path rules · 3.4 plan vs execute · 3.5 iterate · 3.6 CI/CD</td><td><a href="deep-dive.html#d3">Deep Dive D3</a></td></tr>
+        <tr><td>4 · Prompting</td><td>4.1 criteria · 4.2 few-shot · 4.3 structured output · 4.4 validation/retry · 4.5 batch · 4.6 multi-pass</td><td><a href="deep-dive.html#d4">Deep Dive D4</a></td></tr>
+        <tr><td>5 · Reliability</td><td>5.1 context · 5.2 escalation · 5.3 error propagation · 5.4 large codebase · 5.5 confidence · 5.6 provenance</td><td><a href="deep-dive.html#d5">Deep Dive D5</a></td></tr>
+      </table>
+    </section>
+
+    <section id="scenarios">
+      <h2>3 · The 6 scenarios</h2>
+      <p>Every question is framed by a scenario. On exam day you get <strong>4 of these 6</strong>, at random. Know each context and which domains it leans on.</p>
+
+      <div class="scen"><h3>1 · Customer Support Resolution Agent</h3>
+        <p class="dm">Primary: Orchestration · Tools &amp; MCP · Reliability</p>
+        <p>Agent SDK support agent for returns, billing disputes, account issues. Backend via MCP tools (<code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code>, <code>escalate_to_human</code>). Target 80%+ first-contact resolution while knowing when to escalate.</p></div>
+
+      <div class="scen"><h3>2 · Code Generation with Claude Code</h3>
+        <p class="dm">Primary: Claude Code · Reliability</p>
+        <p>Team uses Claude Code for generation, refactoring, debugging, docs. Integrate via custom slash commands and <code>CLAUDE.md</code>; decide plan mode vs direct execution.</p></div>
+
+      <div class="scen"><h3>3 · Multi-Agent Research System</h3>
+        <p class="dm">Primary: Orchestration · Tools &amp; MCP · Reliability</p>
+        <p>Coordinator delegates to specialized subagents (web search, document analysis, synthesis, report generation) to produce comprehensive, cited reports.</p></div>
+
+      <div class="scen"><h3>4 · Developer Productivity with Claude</h3>
+        <p class="dm">Primary: Tools &amp; MCP · Claude Code · Orchestration</p>
+        <p>Agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate, automate tasks — built-in tools (Read/Write/Bash/Grep/Glob) + MCP servers.</p></div>
+
+      <div class="scen"><h3>5 · Claude Code for Continuous Integration</h3>
+        <p class="dm">Primary: Claude Code · Prompting</p>
+        <p>Claude Code in CI/CD: automated code review, test generation, PR feedback. Design prompts that give actionable feedback and minimize false positives.</p></div>
+
+      <div class="scen"><h3>6 · Structured Data Extraction</h3>
+        <p class="dm">Primary: Prompting · Reliability</p>
+        <p>Extract from unstructured documents, validate with JSON schemas, keep accuracy high, handle edge cases, integrate downstream.</p></div>
+    </section>
+
+    <section id="scope">
+      <h2>4 · In scope vs. out of scope</h2>
+      <p>The appendix draws a hard boundary. This matters: the Deep Dive was trimmed precisely because several Claude-API topics are explicitly excluded.</p>
+      <div class="cols">
+        <div class="callout ok"><span class="tl">In scope (tested)</span>
+          <ul style="margin:6px 0 0;">
+            <li>Agentic loops: <code>stop_reason</code> control flow, tool-result handling</li>
+            <li>Coordinator–subagent orchestration; Task tool; parallel spawning; <code>AgentDefinition</code></li>
+            <li>Tool descriptions, splitting/consolidating, structured errors (<code>isError</code>, retryable)</li>
+            <li>MCP tools &amp; resources; <code>.mcp.json</code> scope + env-var expansion</li>
+            <li>Built-in tools (Read/Write/Edit/Bash/Grep/Glob) selection</li>
+            <li><code>CLAUDE.md</code> hierarchy; <code>.claude/rules/</code>, <code>.claude/commands/</code>, skills, <code>/memory</code>, <code>/compact</code></li>
+            <li>Plan vs direct; Explore subagent; interview pattern; TDD iteration</li>
+            <li>CLI: <code>-p</code>, <code>--output-format json</code>, <code>--json-schema</code></li>
+            <li><code>tool_use</code> + JSON schema; <code>tool_choice</code> auto/any/forced; nullable fields</li>
+            <li>Validation-retry loops; Message Batches API; <code>custom_id</code></li>
+            <li>Few-shot; multi-pass/independent review</li>
+            <li>Context: case facts, lost-in-the-middle, scratchpads, manifests; escalation; confidence calibration; provenance</li>
+          </ul>
+        </div>
+        <div class="callout bad"><span class="tl">Out of scope (not tested)</span>
+          <ul style="margin:6px 0 0;">
+            <li>Fine-tuning / training custom models</li>
+            <li>API authentication, billing, account management; API-key rotation, OAuth</li>
+            <li>Deep language/framework implementation beyond tool/schema config</li>
+            <li>Deploying/hosting MCP servers (infra, networking, containers)</li>
+            <li>Claude internals, training, model weights; Constitutional AI, RLHF</li>
+            <li>Embedding models / vector DB implementation</li>
+            <li>Computer use; vision / image analysis</li>
+            <li>Streaming API / SSE implementation</li>
+            <li>Rate limiting, quotas, pricing calculations</li>
+            <li>Specific cloud-provider configs (AWS/GCP/Azure)</li>
+            <li>Benchmarking / model comparison</li>
+            <li><strong>Prompt-caching internals</strong> (beyond knowing it exists); token-counting specifics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>5 · How to prepare</h2>
+      <p>The guide recommends building, not just reading. Four hands-on exercises map to the domains:</p>
+      <ol>
+        <li><strong>Multi-tool agent with escalation</strong> — agentic loop on <code>stop_reason</code>, differentiated MCP tool descriptions, structured errors (category + retryable), a tool-call hook enforcing a business rule, multi-concern decomposition. <em>(D1, D2, D5)</em></li>
+        <li><strong>Configure Claude Code for a team</strong> — project <code>CLAUDE.md</code>, <code>.claude/rules/</code> glob scoping, a <code>context: fork</code> skill with <code>allowed-tools</code>, an MCP server with env-var creds, plan-vs-direct on varying tasks. <em>(D3, D2)</em></li>
+        <li><strong>Structured extraction pipeline</strong> — <code>tool_use</code> + JSON schema with nullable fields, validation-retry with error feedback, few-shot for varied formats, batch of 100 via Message Batches (retry by <code>custom_id</code>), confidence-based human routing. <em>(D4, D5)</em></li>
+        <li><strong>Multi-agent research pipeline</strong> — coordinator with <code>allowedTools:["Task"]</code>, parallel Task calls, structured claim-source output, error propagation with partial results, conflicting-source handling with attribution. <em>(D1, D2, D5)</em></li>
+      </ol>
+    </section>
+
+    <section id="scoring">
+      <h2>6 · Scoring, retakes &amp; renewal</h2>
+      <ul>
+        <li><strong>Criterion-referenced:</strong> you're measured against a fixed standard (cut score 720 on 100–1,000), not against other candidates.</li>
+        <li><strong>Section percentages</strong> appear on your report to guide study but do <em>not</em> determine pass/fail — only the total scaled score does.</li>
+        <li><strong>Retakes:</strong> waiting periods grow — 14 days after the 1st fail, 30 after the 2nd, 90 after the 3rd; up to 4 attempts per rolling 12 months. Fee applies each time.</li>
+        <li><strong>Renewal:</strong> valid 12 months; renew on time via a free non-proctored assessment. If it lapses, retake the full exam at full fee.</li>
+      </ul>
+      <div class="callout tip"><span class="tl">Answer-selection heuristic</span>The sample answers reward the <strong>proportionate first step</strong> and <strong>deterministic guarantees over probabilistic ones</strong>: a programmatic prerequisite beats a stronger prompt; improving tool descriptions beats bolting on a routing classifier; explicit criteria beat sentiment/confidence heuristics. When two options work, pick the lower-effort, root-cause fix. See the <a href="practice.html">practice questions</a>.</div>
+    </section>
+
+    <footer>
+      <p><strong>CCAR-F Exam Guide summary</strong> — distilled from the official <em>Claude Certified Architect – Foundations</em> Exam Guide v1.0 (July 2026). The official guide is authoritative and subject to change; confirm details before scheduling. Part of the <a href="index.html">CCAR-F Academy</a>.</p>
+    </footer>
+  </main>
+</div>
+<script>
+  const root=document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click',()=>root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark'));
+  const links=[...document.querySelectorAll('.nav a')];
+  const map=new Map();links.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)map.set(el,a);});
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const a=map.get(e.target);if(a)a.classList.add('active');}}),{rootMargin:'-10% 0px -80% 0px'});
+  map.forEach((_,el)=>obs.observe(el));
+</script>
+</body>
+</html>

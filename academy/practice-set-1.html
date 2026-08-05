@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F Practice Set 1 — 25 Questions</title>
+<style>
+  :root{--bg:#0b0f16;--bg-elev:#141a24;--bg-elev2:#1b2431;--border:#29323f;--text:#e8eef5;--text-dim:#93a1b0;--accent:#5e9bff;--accent2:#d97757;--accent-soft:rgba(94,155,255,.13);--link:#6cb0ff;--ok:#4ac26b;--radius:12px;}
+  :root[data-theme="light"]{--bg:#f5f7fa;--bg-elev:#fff;--bg-elev2:#eef2f7;--border:#d5dce4;--text:#16202b;--text-dim:#566472;--accent:#1f6feb;--accent2:#c15f3c;--accent-soft:rgba(31,111,235,.1);--link:#1a66c2;--ok:#1a8a3e;}
+  *{box-sizing:border-box;}html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.66;-webkit-font-smoothing:antialiased;}
+  a{color:var(--link);text-decoration:none;}a:hover{text-decoration:underline;}
+  .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--bg-elev);border-right:1px solid var(--border);padding:22px 16px 60px;}
+  .content{padding:36px clamp(20px,5vw,72px) 120px;max-width:900px;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:4px;}
+  .brand .logo{width:38px;height:38px;border-radius:10px;flex:none;color:#fff;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;}
+  .brand h1{font-size:15px;margin:0;}.brand .sub{font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.3px;}
+  .theme-toggle{margin-top:20px;width:100%;cursor:pointer;background:var(--bg-elev2);color:var(--text);border:1px solid var(--border);padding:9px;border-radius:8px;font-size:13px;font-weight:600;}
+  .theme-toggle:hover{border-color:var(--accent);}
+  .btn{margin-top:10px;width:100%;cursor:pointer;background:transparent;color:var(--text-dim);border:1px solid var(--border);padding:8px;border-radius:8px;font-size:12.5px;font-weight:600;}
+  .btn:hover{border-color:var(--accent);color:var(--text);}
+  .nav-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);margin:20px 0 8px 6px;font-weight:700;}
+  .nav a{display:block;padding:6px 10px;border-radius:7px;color:var(--text-dim);font-size:13px;border-left:2px solid transparent;}
+  .nav a:hover{background:var(--bg-elev2);color:var(--text);text-decoration:none;}
+  .nav a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);}
+  .backlink{display:block;margin-top:12px;font-size:12.5px;color:var(--text-dim);}
+  .setnav{display:flex;gap:6px;margin-top:8px;}
+  .setnav a{flex:1;text-align:center;font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px;color:var(--text-dim);}
+  .setnav a.cur{border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .hero{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:24px;}
+  .hero .kicker{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);}
+  .hero h1{margin:6px 0 8px;font-size:25px;letter-spacing:-.5px;}
+  .hero p{margin:0;color:var(--text-dim);font-size:14px;max-width:70ch;}
+  .scen-head{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--accent2);margin:32px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--border);scroll-margin-top:20px;}
+  .q{background:var(--bg-elev);border:1px solid var(--border);border-radius:11px;padding:15px 18px;margin:15px 0;}
+  .q .qn{font-weight:700;color:var(--accent);font-size:12px;letter-spacing:.5px;}
+  .q .qn .ts{color:var(--text-dim);font-weight:600;}
+  .q .stem{margin:6px 0 11px;font-size:14.5px;}
+  .opts{list-style:none;padding:0;margin:0;}
+  .opts li{border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin:7px 0;font-size:13.5px;background:var(--bg-elev2);cursor:pointer;display:flex;gap:9px;transition:border-color .12s;}
+  .opts li:hover{border-color:var(--accent);}
+  .opts li .k{font-weight:800;color:var(--text-dim);flex:none;}
+  .opts li.correct{border-color:var(--ok);background:rgba(74,194,107,.12);}
+  .opts li.correct .k{color:var(--ok);}
+  details.ans{margin-top:9px;border-top:1px dashed var(--border);padding-top:8px;}
+  details.ans summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--accent);list-style:none;}
+  details.ans summary::-webkit-details-marker{display:none;}
+  details.ans summary::before{content:"▸ ";}details.ans[open] summary::before{content:"▾ ";}
+  .ans .why{margin:8px 0 0;font-size:13.5px;}
+  .ans .badge{display:inline-block;font-weight:800;color:var(--ok);border:1px solid var(--ok);border-radius:6px;padding:1px 8px;font-size:12.5px;margin-right:8px;}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;background:var(--bg-elev2);padding:1px 5px;border-radius:5px;font-size:12px;border:1px solid var(--border);}
+  footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color:var(--text-dim);font-size:12.5px;}
+  @media(max-width:860px){.shell{grid-template-columns:1fr;}.sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}.content{padding:26px 18px 80px;}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">S1</div><div><h1>Practice Set 1</h1><div class="sub">25 questions</div></div></div>
+    <button class="theme-toggle" id="themeBtn">◐ Toggle theme</button>
+    <button class="btn" id="toggleAll">Reveal / hide all answers</button>
+    <div class="setnav"><a href="practice-set-1.html" class="cur">Set 1</a><a href="practice-set-2.html">Set 2</a><a href="practice-set-3.html">Set 3</a></div>
+    <a class="backlink" href="practice.html">← Official sample set (12)</a>
+    <a class="backlink" href="exam-guide.html">→ Exam guide</a>
+    <a class="backlink" href="deep-dive.html">→ Deep Dive</a>
+    <nav class="nav">
+      <p class="nav-title">Domains</p>
+      <a href="#s1">1 · Orchestration (27%)</a>
+      <a href="#s2">2 · Tools &amp; MCP (18%)</a>
+      <a href="#s3">3 · Claude Code (20%)</a>
+      <a href="#s4">4 · Prompting (20%)</a>
+      <a href="#s5">5 · Reliability (15%)</a>
+    </nav>
+  </aside>
+
+  <main class="content" id="top">
+    <div class="hero">
+      <div class="kicker">Practice Set 1 of 3</div>
+      <h1>Full practice set — 25 items</h1>
+      <p>Five questions per domain, in the exam's scenario-and-judgment style. Answer before revealing. These are original practice items written against the CCAR-F task statements — not official exam content.</p>
+    </div>
+
+    <div class="scen-head" id="s1">Domain 1 · Agentic Architecture &amp; Orchestration</div>
+
+    <div class="q"><div class="qn">Q1 <span class="ts">· 1.1 Agentic loops</span></div>
+      <p class="stem">Your loop treats the presence of any assistant text as "done," so it sometimes stops right after the first tool call, before reading results. What's the correct control flow?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Continue while <code>stop_reason</code> is <code>"tool_use"</code>; terminate only when it is <code>"end_turn"</code>.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Detect phrases like "final answer" in the text and stop.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Cap the loop at three iterations as the primary stop.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Stop as soon as the assistant emits any non-empty text block.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span><code>stop_reason</code> is the model-driven completion signal. Parsing natural-language cues (B, D) and fixed iteration caps (C) are named anti-patterns.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q2 <span class="ts">· 1.2 Coordinator–subagent</span></div>
+      <p class="stem">In your research pipeline the search and synthesis subagents have started passing intermediate results directly to each other. Debugging is now painful and work is duplicated. Best corrective design?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Route all inter-subagent communication through the coordinator.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Add logging to each subagent to trace the direct messages.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Merge search and synthesis into one agent.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Give synthesis read access to the search agent's memory.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Hub-and-spoke: the coordinator owns routing, error handling, and observability. Direct comms create hidden dependencies and duplication.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q3 <span class="ts">· 1.3 Subagent spawning</span></div>
+      <p class="stem">A coordinator with several specialized <code>AgentDefinition</code>s never spawns any subagents — it answers everything itself. Most likely cause?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Its <code>allowedTools</code> does not include <code>"Task"</code>.</span></li>
+        <li data-k="B"><span class="k">B</span><span>The subagents' system prompts are too long.</span></li>
+        <li data-k="C"><span class="k">C</span><span>The model is too small.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Context passing is misconfigured.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>The Task tool is the spawning mechanism; a coordinator can invoke subagents only if <code>allowedTools</code> includes <code>"Task"</code>.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q4 <span class="ts">· 1.4 Enforcement &amp; handoff</span></div>
+      <p class="stem">You escalate a billing dispute to a human agent who has no access to the conversation transcript. What should the handoff contain?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>A structured summary: customer ID, root-cause analysis, refund amount, and recommended action.</span></li>
+        <li data-k="B"><span class="k">B</span><span>The full raw conversation transcript.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Only the customer's most recent message.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A single confidence score.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Structured handoff protocols give the human what they need to act without the transcript.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q5 <span class="ts">· 1.5 Hooks</span></div>
+      <p class="stem">Different MCP tools return timestamps as Unix epoch, ISO-8601, and numeric status codes, and the agent keeps misreading them. Where should normalization live?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>In a PostToolUse hook that transforms results before the model processes them.</span></li>
+        <li data-k="B"><span class="k">B</span><span>In the system prompt, instructing the model to normalize formats.</span></li>
+        <li data-k="C"><span class="k">C</span><span>In each downstream agent's business logic.</span></li>
+        <li data-k="D"><span class="k">D</span><span>In the tool descriptions.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>PostToolUse hooks normalize heterogeneous data deterministically, once, before the model sees it.</p></details>
+    </div>
+
+    <div class="scen-head" id="s2">Domain 2 · Tool Design &amp; MCP Integration</div>
+
+    <div class="q"><div class="qn">Q6 <span class="ts">· 2.1 Tool interfaces</span></div>
+      <p class="stem"><code>analyze_content</code> and <code>analyze_document</code> have near-identical descriptions and the model misroutes between them. Best first step?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Rename and rewrite descriptions to eliminate overlap (e.g., <code>analyze_content</code> → <code>extract_web_results</code>, web-specific).</span></li>
+        <li data-k="B"><span class="k">B</span><span>Delete one of the tools.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Force <code>tool_choice</code> to a specific tool every turn.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Add more analysis tools for other content types.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Overlapping descriptions are the root cause of misrouting; differentiate purpose, inputs, and boundaries.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q7 <span class="ts">· 2.2 Structured errors</span></div>
+      <p class="stem">An MCP tool returns <code>"Operation failed"</code> for every error, so the coordinator can't decide whether to retry. What should it return instead?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Structured metadata: <code>errorCategory</code> (transient/validation/permission), <code>isRetryable</code>, and a human-readable message.</span></li>
+        <li data-k="B"><span class="k">B</span><span>An HTTP status code with no other context.</span></li>
+        <li data-k="C"><span class="k">C</span><span>An empty result marked successful.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Raise an exception that terminates the run.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Structured error metadata lets the coordinator retry, escalate, or reroute without guessing.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q8 <span class="ts">· 2.3 Tool distribution</span></div>
+      <p class="stem">A synthesis agent was given web search, SQL, Slack, and filesystem tools "just in case," and it sometimes runs web searches instead of synthesizing. Best fix?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Restrict its tools to its role and remove the retrieval tools it shouldn't use.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Increase its <code>max_tokens</code>.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Add a system-prompt rule telling it not to search.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Give it more tools so it can self-correct.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Too many out-of-role tools degrade selection and invite cross-specialization misuse. Scope to the role.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q9 <span class="ts">· 2.4 MCP integration</span></div>
+      <p class="stem">You must configure a shared GitHub MCP server for the whole team without committing the token. Correct approach?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Add the server to project <code>.mcp.json</code> using <code>${GITHUB_TOKEN}</code> env-var expansion.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Hardcode the token in <code>.mcp.json</code>.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Put it in <code>~/.claude.json</code> with the token inline.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Store the token in <code>CLAUDE.md</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Project scope shares the server; env-var expansion keeps the secret out of version control and rotatable.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q10 <span class="ts">· 2.5 Built-in tools</span></div>
+      <p class="stem">You need to find every caller of <code>processPayment</code> across a large codebase. Which built-in tool do you reach for first, and why?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Grep — it searches file <em>contents</em> for the identifier across the codebase.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Glob — it matches file names/patterns.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Read — it loads a single file.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Edit — it modifies text.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Grep is for content search; Glob is for path/name patterns. Find callers with Grep, then Read to trace.</p></details>
+    </div>
+
+    <div class="scen-head" id="s3">Domain 3 · Claude Code Configuration &amp; Workflows</div>
+
+    <div class="q"><div class="qn">Q11 <span class="ts">· 3.1 CLAUDE.md hierarchy</span></div>
+      <p class="stem">A new teammate isn't getting the team's coding standards that everyone else has. Most likely cause?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>The standards live in user-level <code>~/.claude/CLAUDE.md</code> (not shared) instead of project-level.</span></li>
+        <li data-k="B"><span class="k">B</span><span>The teammate hasn't run <code>/compact</code>.</span></li>
+        <li data-k="C"><span class="k">C</span><span>The standards file is too long.</span></li>
+        <li data-k="D"><span class="k">D</span><span>The teammate is using plan mode.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>User-level config isn't shared via version control; team standards belong in project-level <code>CLAUDE.md</code>.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q12 <span class="ts">· 3.2 Slash commands</span></div>
+      <p class="stem">You want a <code>/deploy-check</code> command available to all developers when they clone or pull the repo. Where does the file go?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span><code>.claude/commands/</code> in the repository.</span></li>
+        <li data-k="B"><span class="k">B</span><span><code>~/.claude/commands/</code>.</span></li>
+        <li data-k="C"><span class="k">C</span><span>The root <code>CLAUDE.md</code>.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A <code>.claude/config.json</code> commands array.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Project-scoped commands in <code>.claude/commands/</code> are version-controlled and shared. B is personal; C is context; D doesn't exist.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q13 <span class="ts">· 3.3 Path-specific rules</span></div>
+      <p class="stem">Test files (<code>**/*.test.tsx</code>) are scattered across the repo and must all follow one convention. Most maintainable way to apply it automatically?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>A <code>.claude/rules/</code> file with YAML frontmatter <code>paths: ["**/*.test.tsx"]</code>.</span></li>
+        <li data-k="B"><span class="k">B</span><span>A subdirectory <code>CLAUDE.md</code> in every folder that contains tests.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Put it in root <code>CLAUDE.md</code> and rely on inference.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A skill developers invoke manually.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Glob-pattern rules apply by file type regardless of directory — ideal for scattered test files. D isn't automatic; C is unreliable inference; B is directory-bound.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q14 <span class="ts">· 3.4 Plan vs direct</span></div>
+      <p class="stem">The task is adding one null-check to a single function with a clear stack trace. Which mode?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Direct execution.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Plan mode.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Explore subagent, then plan.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Fork a session first.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Well-understood, single-file, clear scope → direct execution. Plan mode is for large-scale/architectural changes.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q15 <span class="ts">· 3.6 CI/CD</span></div>
+      <p class="stem">A CI job runs <code>claude "review this PR"</code> and hangs waiting for input. Correct fix?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Add the <code>-p</code> (<code>--print</code>) flag for non-interactive mode.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Set <code>CLAUDE_HEADLESS=true</code>.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Add a <code>--batch</code> flag.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Only redirect stdin from <code>/dev/null</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span><code>-p</code>/<code>--print</code> is the documented non-interactive mode. B and C reference non-existent features.</p></details>
+    </div>
+
+    <div class="scen-head" id="s4">Domain 4 · Prompt Engineering &amp; Structured Output</div>
+
+    <div class="q"><div class="qn">Q16 <span class="ts">· 4.1 Explicit criteria</span></div>
+      <p class="stem">A review prompt says "be conservative and only report high-confidence issues," but false positives stay high. Better approach?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Replace with explicit categorical criteria — which issues to report (bugs, security) vs skip (style).</span></li>
+        <li data-k="B"><span class="k">B</span><span>Lower the temperature.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Add "be very conservative."</span></li>
+        <li data-k="D"><span class="k">D</span><span>Switch to a bigger model.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Vague confidence instructions don't improve precision; specific categorical criteria do.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q17 <span class="ts">· 4.2 Few-shot</span></div>
+      <p class="stem">Extraction output format is inconsistent despite detailed prose instructions. Most effective technique?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Add 2–4 few-shot examples demonstrating the exact desired output format.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Make the instructions longer.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Increase <code>max_tokens</code>.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Use <code>tool_choice: "any"</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Few-shot examples are the most effective technique for consistent formatting when instructions alone fail.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q18 <span class="ts">· 4.3 tool_choice</span></div>
+      <p class="stem">You have multiple extraction schemas, the document type is unknown, and you must guarantee the model calls <em>one</em> of the extraction tools rather than replying with text. Which <code>tool_choice</code>?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span><code>"any"</code> — must call a tool, model chooses which.</span></li>
+        <li data-k="B"><span class="k">B</span><span><code>"auto"</code> — may return text instead.</span></li>
+        <li data-k="C"><span class="k">C</span><span><code>{"type":"tool","name":...}</code> — forces one specific tool.</span></li>
+        <li data-k="D"><span class="k">D</span><span><code>"none"</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span><code>"any"</code> guarantees a tool call while letting the model pick the right schema. <code>"auto"</code> may reply with text; forced picks one you may not want.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q19 <span class="ts">· 4.4 Validation/retry limits</span></div>
+      <p class="stem">A retry loop keeps failing to extract a "PO number" that simply isn't present in the source document. What should happen?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Recognize retries can't recover absent info; stop and return <code>null</code> / route for review.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Retry many more times.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Fabricate a plausible PO number to satisfy the schema.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Increase <code>max_tokens</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Retries fix format/structural errors, not information absent from the source.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q20 <span class="ts">· 4.5 Batch processing</span></div>
+      <p class="stem">You must process 500,000 invoices overnight for a next-morning report — cost-sensitive, no strict latency. Which API?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>The Message Batches API (≈50% savings, latency-tolerant).</span></li>
+        <li data-k="B"><span class="k">B</span><span>The synchronous API.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Streaming.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A blocking per-request loop.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Batch fits non-blocking, latency-tolerant bulk work; correlate results by <code>custom_id</code>.</p></details>
+    </div>
+
+    <div class="scen-head" id="s5">Domain 5 · Context Management &amp; Reliability</div>
+
+    <div class="q"><div class="qn">Q21 <span class="ts">· 5.1 Context persistence</span></div>
+      <p class="stem">Over a long support conversation, summarization dropped the exact refund amount and order date, causing a wrong decision later. Best mitigation?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Keep a structured "case facts" block (IDs, amounts, dates, status) included each turn, outside the summarized history.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Summarize more aggressively.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Rely on the model to remember.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Increase <code>max_tokens</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Persist transactional facts separately so summarization can't erase them.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q22 <span class="ts">· 5.2 Escalation</span></div>
+      <p class="stem">A customer explicitly says "I want to talk to a human," and the issue looks simple. Correct behavior?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Hand off to a human immediately.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Attempt to resolve it first, ignoring the request.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Ask three clarifying questions before deciding.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Escalate only if sentiment is negative.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Honor an explicit request for a human immediately, without first attempting investigation.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q23 <span class="ts">· 5.3 Error propagation</span></div>
+      <p class="stem">A search subagent returns zero results because the query genuinely matched nothing (not a failure). How should it report this vs a timeout?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Distinguish a valid empty result (success, no matches) from an access failure (needs a retry decision).</span></li>
+        <li data-k="B"><span class="k">B</span><span>Treat both as failures.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Treat both as successes.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Terminate the workflow either way.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Conflating empty results with access failures hides context the coordinator needs.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q24 <span class="ts">· 5.5 Confidence calibration</span></div>
+      <p class="stem">Your extraction pipeline reports 97% aggregate accuracy and leadership wants to drop human review. Strongest objection?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Aggregate accuracy can mask poor performance on specific document types/fields; validate by segment and use field-level confidence.</span></li>
+        <li data-k="B"><span class="k">B</span><span>97% is enough; drop review.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Aggregate accuracy is the only metric that matters.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Add more examples, then drop review.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Segment accuracy by type/field and route low-confidence cases to review before automating.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q25 <span class="ts">· 5.6 Provenance</span></div>
+      <p class="stem">Two credible sources report different revenue figures (12% vs 15%). How should the synthesis output present them?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Include both values with source attribution and dates, and explain the disagreement.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Average them into one number.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Pick the higher figure.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Pick whichever source appeared first.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Annotate conflicts with attribution rather than arbitrarily selecting or averaging.</p></details>
+    </div>
+
+    <footer><p><strong>Practice Set 1</strong> — original practice items for the CCAR-F exam, written against the official task statements (not official exam content). Continue with <a href="practice-set-2.html">Set 2</a> and <a href="practice-set-3.html">Set 3</a>, or the <a href="practice.html">official sample set</a>. Part of the <a href="index.html">CCAR-F Academy</a>.</p></footer>
+  </main>
+</div>
+<script>
+  const root=document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click',()=>root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark'));
+  document.querySelectorAll('.opts').forEach(ul=>{const c=ul.dataset.correct;ul.querySelectorAll('li').forEach(li=>{li.addEventListener('click',()=>{if(li.dataset.k===c){li.classList.add('correct');}else{li.style.outline='2px solid var(--accent2)';li.querySelector('.k').style.color='var(--accent2)';}const d=ul.parentElement.querySelector('details.ans');if(d)d.open=true;});});});
+  let allOpen=false;document.getElementById('toggleAll').addEventListener('click',()=>{allOpen=!allOpen;document.querySelectorAll('details.ans').forEach(d=>d.open=allOpen);if(allOpen){document.querySelectorAll('.opts').forEach(ul=>{const c=ul.dataset.correct;ul.querySelectorAll('li').forEach(li=>{if(li.dataset.k===c)li.classList.add('correct');});});}});
+  const links=[...document.querySelectorAll('.nav a')];const map=new Map();links.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)map.set(el,a);});
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const a=map.get(e.target);if(a)a.classList.add('active');}}),{rootMargin:'-8% 0px -85% 0px'});map.forEach((_,el)=>obs.observe(el));
+</script>
+</body>
+</html>
