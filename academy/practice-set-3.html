@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F Practice Set 3 — 25 Questions</title>
+<style>
+  :root{--bg:#0b0f16;--bg-elev:#141a24;--bg-elev2:#1b2431;--border:#29323f;--text:#e8eef5;--text-dim:#93a1b0;--accent:#5e9bff;--accent2:#d97757;--accent-soft:rgba(94,155,255,.13);--link:#6cb0ff;--ok:#4ac26b;--radius:12px;}
+  :root[data-theme="light"]{--bg:#f5f7fa;--bg-elev:#fff;--bg-elev2:#eef2f7;--border:#d5dce4;--text:#16202b;--text-dim:#566472;--accent:#1f6feb;--accent2:#c15f3c;--accent-soft:rgba(31,111,235,.1);--link:#1a66c2;--ok:#1a8a3e;}
+  *{box-sizing:border-box;}html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.66;-webkit-font-smoothing:antialiased;}
+  a{color:var(--link);text-decoration:none;}a:hover{text-decoration:underline;}
+  .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--bg-elev);border-right:1px solid var(--border);padding:22px 16px 60px;}
+  .content{padding:36px clamp(20px,5vw,72px) 120px;max-width:900px;}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:4px;}
+  .brand .logo{width:38px;height:38px;border-radius:10px;flex:none;color:#fff;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;}
+  .brand h1{font-size:15px;margin:0;}.brand .sub{font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1.3px;}
+  .theme-toggle{margin-top:20px;width:100%;cursor:pointer;background:var(--bg-elev2);color:var(--text);border:1px solid var(--border);padding:9px;border-radius:8px;font-size:13px;font-weight:600;}
+  .theme-toggle:hover{border-color:var(--accent);}
+  .btn{margin-top:10px;width:100%;cursor:pointer;background:transparent;color:var(--text-dim);border:1px solid var(--border);padding:8px;border-radius:8px;font-size:12.5px;font-weight:600;}
+  .btn:hover{border-color:var(--accent);color:var(--text);}
+  .nav-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--text-dim);margin:20px 0 8px 6px;font-weight:700;}
+  .nav a{display:block;padding:6px 10px;border-radius:7px;color:var(--text-dim);font-size:13px;border-left:2px solid transparent;}
+  .nav a:hover{background:var(--bg-elev2);color:var(--text);text-decoration:none;}
+  .nav a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);}
+  .backlink{display:block;margin-top:12px;font-size:12.5px;color:var(--text-dim);}
+  .setnav{display:flex;gap:6px;margin-top:8px;}
+  .setnav a{flex:1;text-align:center;font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px;color:var(--text-dim);}
+  .setnav a.cur{border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .hero{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:24px;}
+  .hero .kicker{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);}
+  .hero h1{margin:6px 0 8px;font-size:25px;letter-spacing:-.5px;}
+  .hero p{margin:0;color:var(--text-dim);font-size:14px;max-width:70ch;}
+  .scen-head{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--accent2);margin:32px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--border);scroll-margin-top:20px;}
+  .q{background:var(--bg-elev);border:1px solid var(--border);border-radius:11px;padding:15px 18px;margin:15px 0;}
+  .q .qn{font-weight:700;color:var(--accent);font-size:12px;letter-spacing:.5px;}
+  .q .qn .ts{color:var(--text-dim);font-weight:600;}
+  .q .stem{margin:6px 0 11px;font-size:14.5px;}
+  .opts{list-style:none;padding:0;margin:0;}
+  .opts li{border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin:7px 0;font-size:13.5px;background:var(--bg-elev2);cursor:pointer;display:flex;gap:9px;transition:border-color .12s;}
+  .opts li:hover{border-color:var(--accent);}
+  .opts li .k{font-weight:800;color:var(--text-dim);flex:none;}
+  .opts li.correct{border-color:var(--ok);background:rgba(74,194,107,.12);}
+  .opts li.correct .k{color:var(--ok);}
+  details.ans{margin-top:9px;border-top:1px dashed var(--border);padding-top:8px;}
+  details.ans summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--accent);list-style:none;}
+  details.ans summary::-webkit-details-marker{display:none;}
+  details.ans summary::before{content:"▸ ";}details.ans[open] summary::before{content:"▾ ";}
+  .ans .why{margin:8px 0 0;font-size:13.5px;}
+  .ans .badge{display:inline-block;font-weight:800;color:var(--ok);border:1px solid var(--ok);border-radius:6px;padding:1px 8px;font-size:12.5px;margin-right:8px;}
+  code{font-family:"SF Mono","Cascadia Code",Consolas,monospace;background:var(--bg-elev2);padding:1px 5px;border-radius:5px;font-size:12px;border:1px solid var(--border);}
+  footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color:var(--text-dim);font-size:12.5px;}
+  @media(max-width:860px){.shell{grid-template-columns:1fr;}.sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}.content{padding:26px 18px 80px;}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">S3</div><div><h1>Practice Set 3</h1><div class="sub">25 questions</div></div></div>
+    <button class="theme-toggle" id="themeBtn">◐ Toggle theme</button>
+    <button class="btn" id="toggleAll">Reveal / hide all answers</button>
+    <div class="setnav"><a href="practice-set-1.html">Set 1</a><a href="practice-set-2.html">Set 2</a><a href="practice-set-3.html" class="cur">Set 3</a></div>
+    <a class="backlink" href="practice.html">← Official sample set (12)</a>
+    <a class="backlink" href="exam-guide.html">→ Exam guide</a>
+    <a class="backlink" href="deep-dive.html">→ Deep Dive</a>
+    <nav class="nav">
+      <p class="nav-title">Domains</p>
+      <a href="#s1">1 · Orchestration (27%)</a>
+      <a href="#s2">2 · Tools &amp; MCP (18%)</a>
+      <a href="#s3">3 · Claude Code (20%)</a>
+      <a href="#s4">4 · Prompting (20%)</a>
+      <a href="#s5">5 · Reliability (15%)</a>
+    </nav>
+  </aside>
+
+  <main class="content" id="top">
+    <div class="hero">
+      <div class="kicker">Practice Set 3 of 3</div>
+      <h1>Full practice set — 25 items</h1>
+      <p>The edge cases: loop anti-patterns, tool-call interception, local error recovery, community-vs-custom MCP, <code>/memory</code>, SLA math, and temporal provenance. Original items written against the CCAR-F task statements.</p>
+    </div>
+
+    <div class="scen-head" id="s1">Domain 1 · Agentic Architecture &amp; Orchestration</div>
+
+    <div class="q"><div class="qn">Q1 <span class="ts">· 1.1 Loop anti-patterns</span></div>
+      <p class="stem">Which of these is <strong>NOT</strong> a loop-termination anti-pattern?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Terminating when <code>stop_reason</code> is <code>"end_turn"</code>.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Parsing the assistant's text for phrases like "done."</span></li>
+        <li data-k="C"><span class="k">C</span><span>Stopping after a fixed number of iterations as the primary mechanism.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Stopping as soon as any assistant text appears.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span><code>end_turn</code> is the correct signal; B, C, and D are the named anti-patterns.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q2 <span class="ts">· 1.3 Isolated context</span></div>
+      <p class="stem">A synthesis subagent produces shallow output because it wasn't given the web-search and document-analysis results. Why did this happen?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Subagents have isolated context and don't inherit parent history; findings must be passed explicitly in the prompt.</span></li>
+        <li data-k="B"><span class="k">B</span><span>The model is too small.</span></li>
+        <li data-k="C"><span class="k">C</span><span>The subagent has too many tools.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A hook is missing.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Subagents don't share memory or inherit context; the coordinator must pass complete findings in the prompt.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q3 <span class="ts">· 1.3 Attribution</span></div>
+      <p class="stem">When passing findings from research agents into the synthesis agent, how do you preserve source attribution?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Use a structured format that separates content from metadata (source URL, document name, page number).</span></li>
+        <li data-k="B"><span class="k">B</span><span>Concatenate everything into one prose blob.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Drop metadata to save tokens.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Pass only the claim text.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Structured content-plus-metadata preserves attribution through the handoff.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q4 <span class="ts">· 1.5 Tool-call interception</span></div>
+      <p class="stem">Business rule: block any refund over $500 and route it to a human. Where and how do you enforce this deterministically?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>A tool-call interception hook that blocks the action and redirects to escalation.</span></li>
+        <li data-k="B"><span class="k">B</span><span>A firmly worded system-prompt instruction.</span></li>
+        <li data-k="C"><span class="k">C</span><span>A few-shot example showing the limit.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A larger model.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>When a business rule requires guaranteed compliance, use an interception hook — not probabilistic prompt guidance.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q5 <span class="ts">· 1.4 Programmatic prerequisite</span></div>
+      <p class="stem">The most reliable way to guarantee <code>get_customer</code> runs before <code>process_refund</code> is:</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>A programmatic prerequisite gate that blocks <code>process_refund</code> until a verified customer ID exists.</span></li>
+        <li data-k="B"><span class="k">B</span><span>A strong system-prompt instruction.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Few-shot examples of the correct order.</span></li>
+        <li data-k="D"><span class="k">D</span><span>A routing classifier that limits tool availability.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Deterministic gate over probabilistic prompts. D addresses tool availability, not ordering.</p></details>
+    </div>
+
+    <div class="scen-head" id="s2">Domain 2 · Tool Design &amp; MCP Integration</div>
+
+    <div class="q"><div class="qn">Q6 <span class="ts">· 2.1 System-prompt keywords</span></div>
+      <p class="stem">Your tool descriptions are well written, but a keyword-heavy system-prompt instruction is creating an unintended tool association that overrides selection. What do you do?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Review the system prompt for keyword-sensitive instructions that override well-written tool descriptions.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Add more tools.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Lengthen every description further.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Force <code>tool_choice</code> on every turn.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>System-prompt wording can create unintended tool associations that override descriptions — audit it.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q7 <span class="ts">· 2.2 Local recovery</span></div>
+      <p class="stem">A subagent hits a transient timeout it could retry locally. What's the right propagation behavior?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Recover transient failures locally; propagate only unrecoverable errors to the coordinator, with partial results and what was attempted.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Immediately propagate every error to the coordinator.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Suppress the error and return an empty success.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Terminate the whole workflow.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Recover transient failures locally; propagate structured, unrecoverable errors with partial results.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q8 <span class="ts">· 2.3 Scoped cross-role tool</span></div>
+      <p class="stem">The synthesis agent needs frequent simple fact-checks but shouldn't own full web search. Best design?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Give it a scoped <code>verify_fact</code> tool for simple lookups; route complex cases through the coordinator.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Give it all web-search tools.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Remove its ability to verify anything.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Merge it into the search agent.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>A scoped cross-role tool covers the high-frequency simple case without over-provisioning the agent.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q9 <span class="ts">· 2.4 Community vs custom</span></div>
+      <p class="stem">You need standard Jira integration. Build a custom MCP server or use an existing one?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Use an existing community MCP server; reserve custom servers for team-specific workflows.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Always build custom for control.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Avoid MCP and call Jira from the prompt.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Hardcode Jira API calls into <code>CLAUDE.md</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Prefer community servers for standard integrations; build custom only when no suitable server exists or the workflow is org-specific.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q10 <span class="ts">· 2.5 MCP vs built-in</span></div>
+      <p class="stem">The agent keeps using the built-in Grep instead of a more capable MCP search tool. Recommended fix?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Enhance the MCP tool's description to explain its capabilities and outputs in detail so it's preferred.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Remove Grep entirely.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Force <code>tool_choice</code> to the MCP tool every turn.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Lower the temperature.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>A detailed MCP tool description prevents the agent from defaulting to a less capable built-in.</p></details>
+    </div>
+
+    <div class="scen-head" id="s3">Domain 3 · Claude Code Configuration &amp; Workflows</div>
+
+    <div class="q"><div class="qn">Q11 <span class="ts">· 3.1 /memory command</span></div>
+      <p class="stem">Behavior is inconsistent across sessions and you suspect the wrong memory files are loading. What do you use to diagnose it?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>The <code>/memory</code> command, to verify which memory files are loaded.</span></li>
+        <li data-k="B"><span class="k">B</span><span><code>/compact</code>.</span></li>
+        <li data-k="C"><span class="k">C</span><span><code>--resume</code>.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Plan mode.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span><code>/memory</code> shows which memory files are loaded, helping diagnose inconsistent behavior.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q12 <span class="ts">· 3.2 Personal variant</span></div>
+      <p class="stem">You want a personal tweak to a shared skill without affecting teammates. How?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Create a personal variant in <code>~/.claude/skills/</code> with a different name.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Edit the shared project skill directly.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Delete the shared skill and rebuild it.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Put your version in <code>CLAUDE.md</code>.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>A user-scoped variant with a different name customizes personally without affecting teammates.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q13 <span class="ts">· 3.3 Path rules vs subdir</span></div>
+      <p class="stem">Conventions must apply to files by type across many directories. Why prefer <code>.claude/rules/</code> glob rules over subdirectory <code>CLAUDE.md</code> files?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Glob rules apply by file type regardless of directory; subdirectory <code>CLAUDE.md</code> is directory-bound.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Subdirectory <code>CLAUDE.md</code> loads faster.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Glob rules always load for every file.</span></li>
+        <li data-k="D"><span class="k">D</span><span>There's no practical difference.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Glob patterns span directories; a subdirectory <code>CLAUDE.md</code> can't easily cover files scattered across the tree.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q14 <span class="ts">· 3.4 Plan then execute</span></div>
+      <p class="stem">You're migrating a library that affects 45+ files. Most efficient overall approach?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Plan mode to investigate/design, then direct execution to implement the planned approach.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Direct execution only, from the start.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Plan mode only; never execute.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Explore subagent only.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Combine plan mode for investigation with direct execution for implementation.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q15 <span class="ts">· 3.6 CI self-review</span></div>
+      <p class="stem">Why not have the same Claude session that generated the code review its own changes in CI?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>It retains generation context and is less effective at questioning its own decisions; use an independent review instance.</span></li>
+        <li data-k="B"><span class="k">B</span><span>It runs more slowly.</span></li>
+        <li data-k="C"><span class="k">C</span><span>It uses more tokens.</span></li>
+        <li data-k="D"><span class="k">D</span><span>It can't access the files.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Session context isolation: an independent instance reviews without the generator's bias.</p></details>
+    </div>
+
+    <div class="scen-head" id="s4">Domain 4 · Prompt Engineering &amp; Structured Output</div>
+
+    <div class="q"><div class="qn">Q16 <span class="ts">· 4.1 Disable a category</span></div>
+      <p class="stem">One review category (say, "comment accuracy") has such high false positives it's eroding trust in the accurate categories. Pragmatic step while you fix it?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Temporarily disable the high-false-positive category to restore trust, then improve its prompt.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Keep it on and ignore the complaints.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Disable all categories at once.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Lower the temperature.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>High-false-positive categories undermine confidence in the accurate ones; disable temporarily while improving.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q17 <span class="ts">· 4.2 Varied structures</span></div>
+      <p class="stem">Extraction from documents with varied structures (inline citations vs bibliographies) yields empty/null required fields. Best fix?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Add few-shot examples showing correct extraction across the varied formats.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Make all fields required so nothing is skipped.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Increase <code>max_tokens</code>.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Force a tool.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Few-shot examples across varied structures reduce hallucination and empty/null extraction.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q18 <span class="ts">· 4.3 Why tool_use</span></div>
+      <p class="stem">Why is <code>tool_use</code> with a JSON schema more reliable than asking for JSON in prose?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>It guarantees schema-compliant structure, eliminating JSON syntax errors.</span></li>
+        <li data-k="B"><span class="k">B</span><span>It is always cheaper.</span></li>
+        <li data-k="C"><span class="k">C</span><span>It is always faster.</span></li>
+        <li data-k="D"><span class="k">D</span><span>It also prevents semantic errors.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Tool use eliminates <em>syntax</em> errors — but not semantic ones (D is the classic distractor).</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q19 <span class="ts">· 4.5 SLA math</span></div>
+      <p class="stem">Batch processing takes up to 24 hours. You must guarantee results within 30 hours. Reasonable submission cadence?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Submit in ~4-hour windows so worst-case 24h processing still meets the 30h SLA.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Submit once per week.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Submit only after the 30h mark.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Use the synchronous API instead.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Frequent submission windows keep worst-case (submission-age + 24h processing) inside the SLA.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q20 <span class="ts">· 4.4 detected_pattern</span></div>
+      <p class="stem">You want to analyze which code constructs trigger false-positive findings so you can tune the prompt. What helps?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Add a <code>detected_pattern</code> field to each finding to enable systematic dismissal analysis.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Remove all findings below a threshold.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Raise the severity threshold globally.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Move the work to the Batch API.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Tracking <code>detected_pattern</code> lets you analyze which constructs drive dismissals and tune the prompt.</p></details>
+    </div>
+
+    <div class="scen-head" id="s5">Domain 5 · Context Management &amp; Reliability</div>
+
+    <div class="q"><div class="qn">Q21 <span class="ts">· 5.1 Downstream budgets</span></div>
+      <p class="stem">Downstream synthesis agents have limited context. What should upstream agents return to them?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Structured data (key facts, citations, relevance scores) instead of verbose content and full reasoning chains.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Their full raw content.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Their entire reasoning trace.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Nothing — let synthesis re-derive it.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Return structured key facts/citations so limited-budget downstream agents get signal, not verbose noise.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q22 <span class="ts">· 5.2 Multiple matches</span></div>
+      <p class="stem">A customer lookup returns two people with the same name. What should the agent do?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Ask for an additional identifier to disambiguate rather than guessing.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Pick the first match.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Pick the most recently active account.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Escalate based on sentiment.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Multiple matches require clarification (another identifier), not heuristic selection.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q23 <span class="ts">· 5.2 Sentiment ≠ complexity</span></div>
+      <p class="stem">Why is auto-escalating whenever negative sentiment crosses a threshold a poor policy?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Sentiment doesn't correlate with case complexity; escalation should follow explicit criteria.</span></li>
+        <li data-k="B"><span class="k">B</span><span>It's too computationally expensive.</span></li>
+        <li data-k="C"><span class="k">C</span><span>It escalates too rarely.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Sentiment analysis is technically impossible.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Sentiment is an unreliable proxy for actual complexity; use explicit escalation criteria (and acknowledge frustration while offering resolution).</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q24 <span class="ts">· 5.6 Temporal data</span></div>
+      <p class="stem">Two figures differ only because they're from different years, but the agent flags them as contradictory. Fix?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Require publication/collection dates in structured outputs so temporal differences aren't misread as contradictions.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Pick the larger figure.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Average the two.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Drop the dates to simplify.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Temporal metadata prevents different-year figures from being misinterpreted as conflicting.</p></details>
+    </div>
+
+    <div class="q"><div class="qn">Q25 <span class="ts">· 5.6 Content rendering</span></div>
+      <p class="stem">In a synthesis report combining financial data, news, and technical findings, how should the different content types be presented?</p>
+      <ul class="opts" data-correct="A">
+        <li data-k="A"><span class="k">A</span><span>Render each appropriately — financial data as tables, news as prose, technical findings as structured lists.</span></li>
+        <li data-k="B"><span class="k">B</span><span>Convert everything to prose.</span></li>
+        <li data-k="C"><span class="k">C</span><span>Convert everything to tables.</span></li>
+        <li data-k="D"><span class="k">D</span><span>Use a single uniform bullet-point format for all.</span></li>
+      </ul>
+      <details class="ans"><summary>Show answer</summary><p class="why"><span class="badge">A</span>Render by content type rather than forcing everything into one uniform format.</p></details>
+    </div>
+
+    <footer><p><strong>Practice Set 3</strong> — original practice items for the CCAR-F exam (not official exam content). Revisit <a href="practice-set-1.html">Set 1</a>, <a href="practice-set-2.html">Set 2</a>, or the <a href="practice.html">official sample set</a>. Part of the <a href="index.html">CCAR-F Academy</a>.</p></footer>
+  </main>
+</div>
+<script>
+  const root=document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click',()=>root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark'));
+  document.querySelectorAll('.opts').forEach(ul=>{const c=ul.dataset.correct;ul.querySelectorAll('li').forEach(li=>{li.addEventListener('click',()=>{if(li.dataset.k===c){li.classList.add('correct');}else{li.style.outline='2px solid var(--accent2)';li.querySelector('.k').style.color='var(--accent2)';}const d=ul.parentElement.querySelector('details.ans');if(d)d.open=true;});});});
+  let allOpen=false;document.getElementById('toggleAll').addEventListener('click',()=>{allOpen=!allOpen;document.querySelectorAll('details.ans').forEach(d=>d.open=allOpen);if(allOpen){document.querySelectorAll('.opts').forEach(ul=>{const c=ul.dataset.correct;ul.querySelectorAll('li').forEach(li=>{if(li.dataset.k===c)li.classList.add('correct');});});}});
+  const links=[...document.querySelectorAll('.nav a')];const map=new Map();links.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)map.set(el,a);});
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));const a=map.get(e.target);if(a)a.classList.add('active');}}),{rootMargin:'-8% 0px -85% 0px'});map.forEach((_,el)=>obs.observe(el));
+</script>
+</body>
+</html>
